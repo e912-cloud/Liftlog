@@ -8,7 +8,7 @@ section{display:none}section.on{display:block}
 button,select,input{font:inherit;padding:10px;border-radius:8px;border:1px solid #8886;background:var(--card);color:var(--ink);margin:3px 0}
 button.go{background:var(--hi);color:#14213d;border:0;font-weight:700}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;border:0}
-#stage{position:relative}video,canvas{width:100%;display:block}canvas{position:absolute;inset:0}
+#stage{position:relative;transform:scaleX(-1)}#msg{overflow-wrap:anywhere}video,canvas{width:100%;display:block}canvas{position:absolute;inset:0}
 .big{font-size:44px;font-weight:800}table{width:100%;font-size:13px;text-align:right}a{color:var(--hi)}
 </style>
 <section id="today" class="on"><h1 id="day"></h1><div id="plan"></div><button class="go" id="done">Finish day</button></section>
@@ -50,7 +50,7 @@ for(const k in M)$('mv').add(new Option(k));
 let pose,on=false,S,reps=[];
 const zero=()=>({last:null,t:0,ang:null,far:false,p:{con:0,ecc:0,sq:0,rest:0},min:180,max:0});
 function frame(){if(!on)return;const v=$('v'),now=performance.now();
-if(v.currentTime!==S.last){S.last=v.currentTime;const res=pose.detectForVideo(v,now),L=res.landmarks[0];
+if(v.videoWidth&&v.videoHeight&&v.readyState>=2&&v.currentTime!==S.last){S.last=v.currentTime;let L;try{L=pose.detectForVideo(v,now).landmarks[0]}catch(x){console.error(x);$('msg').textContent='Skipped a frame, still trying…'}
 const g=$('cv').getContext('2d');$('cv').width=v.videoWidth;$('cv').height=v.videoHeight;
 if(L){const[a,b,c,cf,lo,hi]=M[$('mv').value],o=L[a].visibility+L[b].visibility+L[c].visibility>=L[a+1].visibility+L[b+1].visibility+L[c+1].visibility?0:1;
 const q=[a,b,c].map(i=>L[i+o]);
